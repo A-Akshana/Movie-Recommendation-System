@@ -28,34 +28,34 @@ This project follows [Semantic Versioning](https://semver.org/) and the changelo
 
 ## [2.1.0] - 2026-01-10
 
-### 🎨 CineMatch Customization by Anuka Akshana
+### 🎨 Movie Recommendation System Update by Anuka Akshana
 
-**Rebranded and Personalized** - Transformed Movie Recommendation System into CineMatch with modern purple-blue gradient theme.
+**Rebranded and Personalized** - Transformed Movie Recommendation System with modern purple-blue gradient theme.
 
 **Release Highlights:**
 - 🎨 Complete UI redesign with purple-blue gradient theme
-- 🎬 Rebranded to CineMatch
+- 🎬 Rebranded to Movie Recommendation System
 - 👤 Personalized with Anuka Akshana's branding
 - 📜 Updated all documentation
-- 🔗 GitHub repository: A-Akshana/CineMatch
+- 🔗 GitHub repository: A-Akshana/Movie-Recommendation-System
 
 ### Changed
 
 #### Branding
-- **Project Name**: Movie Recommendation System → CineMatch
+- **Project Name**: Updated to Movie Recommendation System
 - **Author**: Updated to Anuka Akshana
-- **Repository**: Updated GitHub URLs to A-Akshana/CineMatch
+- **Repository**: Updated GitHub URLs to A-Akshana/Movie-Recommendation-System
 - **License**: Updated copyright to Anuka Akshana (2026)
 
 #### UI/UX Enhancements
 - **Color Scheme**: Implemented vibrant purple (#8B5CF6) to blue (#6366F1) gradients
 - **Background**: Deep purple-blue gradient (#0a0118 → #1a0b2e → #16123a)
 - **Border Radius**: Increased to 16px for modern look
-- **Logo**: Generated new CineMatch logo with film reel design
+- **Logo**: Generated new Movie Recommendation System logo with film reel design
 - **Typography**: Enhanced with gradient text effects
 
 #### Documentation Updates
-- **README.md**: Updated with CineMatch branding and A-Akshana links
+- **README.md**: Updated with Movie Recommendation System branding and A-Akshana links
 - **CHANGELOG.md**: Added this customization entry
 - **LICENSE**: Updated copyright to Anuka Akshana
 - **Templates**: All HTML templates updated with new branding
@@ -432,8 +432,8 @@ For detailed information about features and usage:
 
 ### Support
 
-- **Issues**: [GitHub Issues](https://github.com/A-Akshana/CineMatch/issues)
-- **Questions**: [GitHub Discussions](https://github.com/A-Akshana/CineMatch/discussions)
+- **Issues**: [GitHub Issues](https://github.com/A-Akshana/Movie-Recommendation-System/issues)
+- **Questions**: [GitHub Discussions](https://github.com/A-Akshana/Movie-Recommendation-System/discussions)
 
 ---
 

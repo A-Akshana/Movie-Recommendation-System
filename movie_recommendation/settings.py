@@ -1,5 +1,5 @@
 """
-Django settings for CineMatch
+Django settings for Movie Recommendation System
 Production-ready configuration with environment-based settings
 Created by: Anuka Akshana
 """
@@ -155,7 +155,7 @@ STORAGES = {
 CACHES = {
     'default': {
         'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-        'LOCATION': 'cinematch-cache',
+        'LOCATION': 'movie-recommendation-system-cache',
         'OPTIONS': {
             'MAX_ENTRIES': 10000,
         }
@@ -221,7 +221,7 @@ REST_FRAMEWORK = {
 }
 
 
-# CineMatch Model Configuration
+# Movie Recommendation System Model Configuration
 # NOTE: This project requires movie recommendation model files to function
 # The original repository would have included demo model files
 # Place model files (movie_metadata.parquet, similarity_matrix.npz, etc.) in the static directory
@@ -236,6 +236,6 @@ Path(MODEL_DIR).mkdir(parents=True, exist_ok=True)
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 
-ADMIN_SITE_HEADER = "CineMatch Administration"
-ADMIN_SITE_TITLE = "CineMatch"
-ADMIN_INDEX_TITLE = "Welcome to CineMatch Admin"
+ADMIN_SITE_HEADER = "Movie Recommendation System Administration"
+ADMIN_SITE_TITLE = "Movie Recommendation System"
+ADMIN_INDEX_TITLE = "Welcome to Movie Recommendation System Admin"

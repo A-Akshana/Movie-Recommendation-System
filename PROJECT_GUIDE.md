@@ -1,4 +1,4 @@
-# 📘 CineMatch - Complete Project Guide
+# 📘 Movie Recommendation System - Complete Project Guide
 
 > **Comprehensive technical documentation** for developers, covering installation, configuration, development, deployment, and troubleshooting.
 
@@ -7,23 +7,27 @@
 ## 📑 Table of Contents
 
 ### Getting Started
+
 - [Overview](#-overview)
 - [Prerequisites](#-prerequisites)
 - [Installation](#-installation)
 - [Quick Verification](#-quick-verification)
 
 ### Core Functionality
+
 - [Project Architecture](#-project-architecture)
 - [How It Works](#-how-it-works)
 - [Model Training](#-model-training)
 - [Using Different Models](#-using-different-models)
 
 ### Configuration & Development
+
 - [Configuration](#-configuration)
 - [Development Guide](#-development-guide)
 - [Testing](#-testing)
 
 ### Deployment
+
 - [Deployment](#-deployment)
   - [Render](#deploy-to-render)
   - [Heroku](#deploy-to-heroku)
@@ -31,6 +35,7 @@
   - [AWS](#deploy-to-aws)
 
 ### Reference
+
 - [API Reference](#-api-reference)
 - [Command Reference](#-command-reference)
 - [Troubleshooting](#-troubleshooting)
@@ -65,12 +70,12 @@ This guide provides comprehensive documentation for the Movie Recommendation Sys
 
 ### System Requirements
 
-| Component | Minimum | Recommended |
-|-----------|---------|-------------|
-| **Python** | 3.10+ | 3.10+ |
-| **RAM** | 4GB | 8GB+ |
-| **Storage** | 2GB | 5GB+ |
-| **OS** | Windows/macOS/Linux | Any |
+| Component   | Minimum             | Recommended |
+| ----------- | ------------------- | ----------- |
+| **Python**  | 3.10+               | 3.10+       |
+| **RAM**     | 4GB                 | 8GB+        |
+| **Storage** | 2GB                 | 5GB+        |
+| **OS**      | Windows/macOS/Linux | Any         |
 
 ### Required Software
 
@@ -139,7 +144,8 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-**Output**: 
+**Output**:
+
 ```
 Starting development server at http://127.0.0.1:8000/
 ```
@@ -147,6 +153,7 @@ Starting development server at http://127.0.0.1:8000/
 ### Step 6: Verify Installation
 
 Open your browser and navigate to:
+
 ```
 http://localhost:8000
 ```
@@ -188,11 +195,13 @@ curl "http://localhost:8000/api/search/?q=matrix"
 ### Component Breakdown
 
 #### Django Application (`movie_recommendation/`)
+
 - **settings.py**: Configuration and environment settings
 - **urls.py**: URL routing to apps
 - **wsgi.py**: WSGI application entry point
 
 #### Recommender App (`recommender/`)
+
 - **views.py**: Core recommendation logic
   - `MovieRecommender` class (model loading, recommendations)
   - View functions (main, search_movies, health_check)
@@ -200,6 +209,7 @@ curl "http://localhost:8000/api/search/?q=matrix"
 - **templates/**: HTML templates with inline CSS
 
 #### Model Files (`models/` or `static/`)
+
 - **movie_metadata.parquet**: Movie information (title, rating, genres, etc.)
 - **similarity_matrix.npz**: Precomputed similarity scores (sparse format)
 - **title_to_idx.json**: Mapping from titles to indices
@@ -207,6 +217,7 @@ curl "http://localhost:8000/api/search/?q=matrix"
 - **svd_model.pkl**: SVD dimensionality reduction model
 
 #### Training Scripts (`training/`)
+
 - **train.py**: Complete training pipeline
 - **infer.py**: Inference examples and usage
 - **guide.md**: Training documentation
@@ -247,15 +258,18 @@ curl "http://localhost:8000/api/search/?q=matrix"
 The system uses **content-based filtering** with these features:
 
 1. **TF-IDF Vectorization**
+
    - Converts movie features (genres, keywords, plot) into numerical vectors
    - Captures importance of terms relative to corpus
 
 2. **SVD Dimensionality Reduction** (optional)
+
    - Reduces feature space from thousands to 300-600 dimensions
    - Captures latent patterns and reduces noise
    - Makes computation more efficient
 
 3. **Cosine Similarity**
+
    - Measures similarity between movie vectors
    - Ranges from 0 (completely different) to 1 (identical)
 
@@ -312,15 +326,16 @@ df, sim_matrix = trainer.train(
 
 ### Training Configurations
 
-| Configuration | Movies | Time | Memory | Model Size | Use Case |
-|--------------|--------|------|--------|------------|----------|
-| **Small** | 10K | 2 min | 500MB | 40MB | Testing |
-| **Medium** ⭐ | 100K | 15 min | 2GB | 180MB | Production |
-| **Large** | 1M+ | 60 min | 6GB | 800MB | Full dataset |
+| Configuration | Movies | Time   | Memory | Model Size | Use Case     |
+| ------------- | ------ | ------ | ------ | ---------- | ------------ |
+| **Small**     | 10K    | 2 min  | 500MB  | 40MB       | Testing      |
+| **Medium** ⭐ | 100K   | 15 min | 2GB    | 180MB      | Production   |
+| **Large**     | 1M+    | 60 min | 6GB    | 800MB      | Full dataset |
 
 ### Dataset Requirements
 
 Your CSV must have these columns:
+
 - `title` (required)
 - `genres` (required)
 - `keywords` (required)
@@ -353,6 +368,7 @@ python manage.py runserver
 ### Model Directory Structure
 
 Your model directory must contain:
+
 ```
 models/
 ├── movie_metadata.parquet    # Required
@@ -417,6 +433,7 @@ python -c "from django.core.management.utils import get_random_secret_key; print
 ### Database Configuration
 
 **Development (SQLite - default):**
+
 ```python
 # Already configured in settings.py
 DATABASES = {
@@ -428,6 +445,7 @@ DATABASES = {
 ```
 
 **Production (PostgreSQL - recommended):**
+
 ```python
 # Install: pip install dj-database-url psycopg2-binary
 import dj_database_url
@@ -541,12 +559,12 @@ from django.urls import reverse
 class RecommenderTests(TestCase):
     def setUp(self):
         self.client = Client()
-    
+
     def test_home_page(self):
         """Test home page loads"""
         response = self.client.get(reverse('recommender:main'))
         self.assertEqual(response.status_code, 200)
-    
+
     def test_search_api(self):
         """Test search API"""
         response = self.client.get('/api/search/?q=matrix')
@@ -576,6 +594,7 @@ Before deploying to production:
 ### Deploy to Render
 
 **Step 1: Prepare Repository**
+
 ```bash
 git add .
 git commit -m "Prepare for deployment"
@@ -583,15 +602,18 @@ git push origin main
 ```
 
 **Step 2: Create Render Account**
+
 - Go to [render.com](https://render.com)
 - Sign up (free tier available)
 
 **Step 3: Create New Web Service**
+
 - Click "New +" → "Web Service"
 - Connect your GitHub repository
 - Render auto-detects `render.yaml`
 
 **Step 4: Configure Environment Variables**
+
 ```
 SECRET_KEY=<auto-generated>
 DEBUG=False
@@ -600,6 +622,7 @@ MODEL_DIR=./models
 ```
 
 **Step 5: Deploy**
+
 - Click "Create Web Service"
 - Wait for build to complete
 - Access at `https://your-app.onrender.com`
@@ -607,6 +630,7 @@ MODEL_DIR=./models
 ### Deploy to Heroku
 
 **Prerequisites:**
+
 ```bash
 # Install Heroku CLI
 # https://devcenter.heroku.com/articles/heroku-cli
@@ -616,6 +640,7 @@ heroku login
 ```
 
 **Deployment:**
+
 ```bash
 # Create app
 heroku create your-app-name
@@ -641,6 +666,7 @@ heroku open
 ### Deploy with Docker
 
 **Dockerfile:**
+
 ```dockerfile
 FROM python:3.10-slim
 
@@ -660,6 +686,7 @@ CMD ["gunicorn", "movie_recommendation.wsgi:application", "--bind", "0.0.0.0:800
 ```
 
 **Build and Run:**
+
 ```bash
 # Build
 docker build -t movie-recommender .
@@ -732,18 +759,16 @@ eb open
 | q | string | Yes | Search query (min 2 chars) |
 
 **Example Request:**
+
 ```bash
 curl "http://localhost:8000/api/search/?q=matrix"
 ```
 
 **Example Response:**
+
 ```json
 {
-  "movies": [
-    "The Matrix",
-    "The Matrix Reloaded",
-    "The Matrix Revolutions"
-  ],
+  "movies": ["The Matrix", "The Matrix Reloaded", "The Matrix Revolutions"],
   "count": 3
 }
 ```
@@ -757,11 +782,13 @@ curl "http://localhost:8000/api/search/?q=matrix"
 **Description:** Check service health and model status
 
 **Example Request:**
+
 ```bash
 curl "http://localhost:8000/api/health/"
 ```
 
 **Example Response:**
+
 ```json
 {
   "status": "healthy",
@@ -772,6 +799,7 @@ curl "http://localhost:8000/api/health/"
 ```
 
 **Status Codes:**
+
 - `200 OK` - Service healthy
 - `503 Service Unavailable` - Service unhealthy
 
@@ -850,6 +878,7 @@ git pull origin main
 **Problem:** `ModuleNotFoundError: No module named 'package'`
 
 **Solution:**
+
 ```bash
 # Ensure virtual environment is activated
 source venv/bin/activate  # or venv\Scripts\activate
@@ -865,6 +894,7 @@ pip install -r requirements.txt --upgrade
 **Problem:** `FileNotFoundError: Model files not found`
 
 **Solution:**
+
 ```bash
 # Check MODEL_DIR
 echo $MODEL_DIR
@@ -886,6 +916,7 @@ python training/train.py
 **Problem:** `Error: That port is already in use`
 
 **Solution:**
+
 ```bash
 # Use different port
 python manage.py runserver 8080
@@ -905,6 +936,7 @@ taskkill /PID <PID> /F
 **Problem:** CSS/images not displaying in production
 
 **Solution:**
+
 ```bash
 # Collect static files
 python manage.py collectstatic --noinput
@@ -921,6 +953,7 @@ python manage.py collectstatic --noinput
 **Problem:** `OperationalError: no such table`
 
 **Solution:**
+
 ```bash
 # Run migrations
 python manage.py migrate
@@ -937,6 +970,7 @@ python manage.py migrate
 **Problem:** System crashes or `MemoryError` during training
 
 **Solution:**
+
 ```python
 # Reduce dataset size
 trainer.train(data_path, max_movies=50000)
@@ -957,12 +991,14 @@ See [training/guide.md - Troubleshooting](training/guide.md) for training-specif
 ### Performance
 
 1. **Use Production Server**
+
    ```bash
    # Don't use runserver in production
    gunicorn movie_recommendation.wsgi:application
    ```
 
 2. **Enable Caching**
+
    ```python
    # Use Redis for production
    CACHES = {
@@ -974,6 +1010,7 @@ See [training/guide.md - Troubleshooting](training/guide.md) for training-specif
    ```
 
 3. **Optimize Database**
+
    - Use PostgreSQL in production
    - Add database indexes
    - Use connection pooling
@@ -986,15 +1023,17 @@ See [training/guide.md - Troubleshooting](training/guide.md) for training-specif
 ### Security
 
 1. **Environment Variables**
+
    - Never commit secrets
    - Use `.env` files
    - Rotate keys regularly
 
 2. **Dependencies**
+
    ```bash
    # Check for outdated packages
    pip list --outdated
-   
+
    # Update dependencies
    pip install --upgrade package_name
    ```
@@ -1010,18 +1049,20 @@ See [training/guide.md - Troubleshooting](training/guide.md) for training-specif
 ### Development
 
 1. **Code Quality**
+
    ```bash
    # Use linting
    pip install flake8 black
-   
+
    # Check code
    flake8 recommender/
-   
+
    # Format code
    black recommender/
    ```
 
 2. **Version Control**
+
    - Commit frequently
    - Write descriptive messages
    - Use feature branches
@@ -1047,6 +1088,7 @@ A: `static/` contains the demo model (2K movies). `models/` is for your custom t
 
 **Q: How do I switch between models?**  
 A: Set the `MODEL_DIR` environment variable:
+
 ```bash
 export MODEL_DIR=./static     # Demo model
 export MODEL_DIR=./models     # Your trained model
@@ -1056,12 +1098,14 @@ export MODEL_DIR=./models     # Your trained model
 
 **Q: How long does training take?**  
 A: Depends on dataset size:
+
 - 10K movies: ~2 minutes
 - 100K movies: ~15 minutes
 - 1M+ movies: ~60 minutes
 
 **Q: How much memory do I need for training?**  
-A: 
+A:
+
 - 10K movies: 500MB RAM
 - 100K movies: 2GB RAM
 - 1M+ movies: 6-8GB RAM
@@ -1085,7 +1129,8 @@ A: Most cloud platforms (Render, Heroku) provide HTTPS automatically.
 A: Yes! Edit the templates in `recommender/templates/recommender/`. All CSS is inline for easy modification.
 
 **Q: How do I add new features?**  
-A: 
+A:
+
 1. Create a feature branch
 2. Make changes in `recommender/views.py` or templates
 3. Test locally
@@ -1097,16 +1142,19 @@ A:
 ## 📚 Additional Resources
 
 ### Documentation
+
 - [README.md](README.md) - Quick start and overview
 - [training/guide.md](training/guide.md) - Model training guide
 - [CHANGELOG.md](CHANGELOG.md) - Version history
 
 ### External Resources
+
 - [Django Documentation](https://docs.djangoproject.com/)
 - [scikit-learn Documentation](https://scikit-learn.org/)
 - [pandas Documentation](https://pandas.pydata.org/)
 
 ### Community
+
 - GitHub Issues - Bug reports and feature requests
 - GitHub Discussions - Questions and community support
 

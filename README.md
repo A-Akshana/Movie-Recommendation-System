@@ -1,16 +1,10 @@
-# 🎬 CineMatch
+# 🎬 Movie Recommendation System
 
 > A production-ready, AI-powered movie recommendation system built with Django and advanced machine learning. Your personal movie discovery companion.
 
 [![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
 [![Django](https://img.shields.io/badge/Django-6.0-green.svg)](https://djangoproject.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
----
-
-![Logo Image](./assets/images-for-readme/Logo.png)
-
----
 
 ## 📑 Table of Contents
 
@@ -31,11 +25,9 @@
 
 ## 🎯 Overview
 
-CineMatch provides intelligent movie suggestions using **content-based filtering** with TF-IDF and SVD dimensionality reduction. It features a modern web interface, RESTful API, and supports datasets from 2K to 1M+ movies.
-
+Movie Recommendation System provides intelligent movie suggestions using **content-based filtering** with TF-IDF and SVD dimensionality reduction. It features a modern web interface, RESTful API, and supports datasets from 2K to 1M+ movies.
 
 ![Header Image](./assets/images-for-readme/Header.png)
-
 
 ### Why This Project?
 
@@ -77,6 +69,7 @@ CineMatch provides intelligent movie suggestions using **content-based filtering
 ## ✨ Features
 
 ### User Features
+
 - 🔍 **Smart Search** - Real-time autocomplete with fuzzy matching
 - 🎬 **AI Recommendations** - Content-based filtering with 15+ suggestions
 - ⭐ **Rich Metadata** - Ratings, votes, genres, production companies
@@ -85,6 +78,7 @@ CineMatch provides intelligent movie suggestions using **content-based filtering
 - ⚡ **Fast Performance** - Sub-50ms recommendation generation
 
 ### Technical Features
+
 - 🤖 **Advanced ML** - TF-IDF + SVD dimensionality reduction
 - 📊 **Scalable** - Handles 2K to 1M+ movies
 - 💾 **Efficient Storage** - Parquet format with compression
@@ -109,8 +103,8 @@ CineMatch provides intelligent movie suggestions using **content-based filtering
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/A-Akshana/CineMatch.git
-cd CineMatch
+git clone https://github.com/A-Akshana/Movie-Recommendation-System.git
+cd Movie-Recommendation-System
 
 # 2. Create virtual environment
 python -m venv venv
@@ -134,6 +128,7 @@ python manage.py runserver
 ### Access the Application
 
 Open your browser and navigate to:
+
 ```
 http://localhost:8000
 ```
@@ -145,7 +140,7 @@ That's it! The demo model (2K movies) is included and works out of the box. 🎉
 ## 📁 Project Structure
 
 ```
-cinematch/
+movie-recommendation-system/
 │
 ├── 📚 Documentation
 │   ├── README.md                  # This file - overview and quick start
@@ -203,11 +198,13 @@ cinematch/
 ### Web Interface
 
 1. **Search for a Movie**
+
    - Go to `http://localhost:8000`
    - Start typing a movie name in the search box
    - Select from autocomplete suggestions or type the full name
 
 2. **View Recommendations**
+
    - Click "Get Recommendations"
    - Browse 15 similar movie suggestions
    - Each card shows: rating, release date, genres, production company
@@ -219,6 +216,7 @@ cinematch/
 ### API Usage
 
 #### Search Movies (Autocomplete)
+
 ```bash
 GET /api/search/?q=matrix
 
@@ -230,6 +228,7 @@ Response:
 ```
 
 #### Health Check
+
 ```bash
 GET /api/health/
 
@@ -287,6 +286,7 @@ df, sim_matrix = trainer.train(
 ```
 
 **For detailed training instructions**, see:
+
 - 📘 [Training Guide](training/guide.md) - Complete training documentation
 - 📘 [PROJECT_GUIDE.md](PROJECT_GUIDE.md#-model-training) - Training setup and configurations
 
@@ -296,21 +296,23 @@ df, sim_matrix = trainer.train(
 
 ### Endpoints
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/` | GET | Home page with search interface |
-| `/` | POST | Submit movie search and get recommendations |
-| `/api/search/` | GET | Search movies (autocomplete) |
-| `/api/health/` | GET | Health check endpoint |
+| Endpoint       | Method | Description                                 |
+| -------------- | ------ | ------------------------------------------- |
+| `/`            | GET    | Home page with search interface             |
+| `/`            | POST   | Submit movie search and get recommendations |
+| `/api/search/` | GET    | Search movies (autocomplete)                |
+| `/api/health/` | GET    | Health check endpoint                       |
 
 ### Search Movies
 
 **Request:**
+
 ```http
 GET /api/search/?q=inception
 ```
 
 **Response:**
+
 ```json
 {
   "movies": ["Inception", "Inception: The Cobol Job"],
@@ -321,11 +323,13 @@ GET /api/search/?q=inception
 ### Health Check
 
 **Request:**
+
 ```http
 GET /api/health/
 ```
 
 **Response:**
+
 ```json
 {
   "status": "healthy",
@@ -405,14 +409,14 @@ For detailed configuration options, see [PROJECT_GUIDE.md - Configuration](PROJE
 
 ### Quick Links
 
-| Topic | Documentation |
-|-------|---------------|
-| Installation | [Quick Start](#-quick-start) or [PROJECT_GUIDE.md](PROJECT_GUIDE.md#-installation) |
-| Model Training | [training/guide.md](training/guide.md) |
-| Deployment | [PROJECT_GUIDE.md - Deployment](PROJECT_GUIDE.md#-deployment) |
-| API Reference | [API Reference](#-api-reference) or [PROJECT_GUIDE.md](PROJECT_GUIDE.md#-api-reference) |
-| Troubleshooting | [PROJECT_GUIDE.md - Troubleshooting](PROJECT_GUIDE.md#-troubleshooting) |
-| Configuration | [Configuration](#-configuration) or [PROJECT_GUIDE.md](PROJECT_GUIDE.md#-configuration) |
+| Topic           | Documentation                                                                           |
+| --------------- | --------------------------------------------------------------------------------------- |
+| Installation    | [Quick Start](#-quick-start) or [PROJECT_GUIDE.md](PROJECT_GUIDE.md#-installation)      |
+| Model Training  | [training/guide.md](training/guide.md)                                                  |
+| Deployment      | [PROJECT_GUIDE.md - Deployment](PROJECT_GUIDE.md#-deployment)                           |
+| API Reference   | [API Reference](#-api-reference) or [PROJECT_GUIDE.md](PROJECT_GUIDE.md#-api-reference) |
+| Troubleshooting | [PROJECT_GUIDE.md - Troubleshooting](PROJECT_GUIDE.md#-troubleshooting)                 |
+| Configuration   | [Configuration](#-configuration) or [PROJECT_GUIDE.md](PROJECT_GUIDE.md#-configuration) |
 
 ---
 
@@ -468,14 +472,15 @@ Need help? Here are your options:
 
 - 📖 **Documentation**: Check [PROJECT_GUIDE.md](PROJECT_GUIDE.md) for detailed guides
 - 🎓 **Training Help**: See [training/guide.md](training/guide.md) for model training
-- 🐛 **Issues**: [Open an issue](https://github.com/A-Akshana/CineMatch/issues) on GitHub
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/A-Akshana/CineMatch/discussions)
+- 🐛 **Issues**: [Open an issue](https://github.com/A-Akshana/Movie-Recommendation-System/issues) on GitHub
+- 💬 **Discussions**: [GitHub Discussions](https://github.com/A-Akshana/Movie-Recommendation-System/discussions)
 
 ---
 
 ## 🎯 Roadmap
 
 ### Version 2.1 (Planned)
+
 - [ ] User authentication system
 - [ ] Personal watchlists
 - [ ] Movie rating system
@@ -483,12 +488,14 @@ Need help? Here are your options:
 - [ ] Recommendation history
 
 ### Version 2.2 (Planned)
+
 - [ ] Collaborative filtering
 - [ ] Social features (sharing, comments)
 - [ ] Movie reviews
 - [ ] Advanced analytics dashboard
 
 ### Version 3.0 (Long-term)
+
 - [ ] Mobile applications (iOS/Android)
 - [ ] Real-time recommendations
 - [ ] Streaming service integration
@@ -498,14 +505,14 @@ Need help? Here are your options:
 
 ## 📊 Performance
 
-| Metric | Value |
-|--------|-------|
-| Recommendation Time | < 50ms |
-| Search Response | < 100ms |
-| Page Load | < 200ms |
-| Memory Usage | ~200MB (100K movies) |
-| Concurrent Users | 1000+ |
-| Model Size | 180MB (100K movies) |
+| Metric              | Value                |
+| ------------------- | -------------------- |
+| Recommendation Time | < 50ms               |
+| Search Response     | < 100ms              |
+| Page Load           | < 200ms              |
+| Memory Usage        | ~200MB (100K movies) |
+| Concurrent Users    | 1000+                |
+| Model Size          | 180MB (100K movies)  |
 
 ---
 
@@ -522,8 +529,8 @@ Need help? Here are your options:
 
 **Made with ❤️ by Anuka Akshana**
 
-[⭐ Star this repo](https://github.com/A-Akshana/CineMatch) •
-[🐛 Report Bug](https://github.com/A-Akshana/CineMatch/issues) •
-[💡 Request Feature](https://github.com/A-Akshana/CineMatch/issues)
+[⭐ Star this repo](https://github.com/A-Akshana/Movie-Recommendation-System) •
+[🐛 Report Bug](https://github.com/A-Akshana/Movie-Recommendation-System/issues) •
+[💡 Request Feature](https://github.com/A-Akshana/Movie-Recommendation-System/issues)
 
 </div>
